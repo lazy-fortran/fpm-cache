@@ -1,0 +1,19 @@
+name = "fpm-cache"
+version = "0.1.0"
+license = "MIT"
+author = "Christopher Albert"
+maintainer = "albert@tugraz.at"
+copyright = "Copyright 2026 Christopher Albert"
+description = "fpm plugin: build fpm projects through the fortcache compiler cache"
+
+[build]
+auto-executables = false
+auto-tests = true
+
+[dependencies]
+fortcache = { git = "https://github.com/lazy-fortran/fortcache.git", rev = "a299cee8e2a7a50554db0278dcfa0376084e88b4" }
+
+[[executable]]
+name = "fpm-cache"
+source-dir = "app"
+main = "main.f90"
