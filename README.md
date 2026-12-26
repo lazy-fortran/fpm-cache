@@ -2,7 +2,7 @@
 
 [fpm](https://fpm.fortran-lang.org) plugin that builds fpm projects through
 [fortcache](https://github.com/lazy-fortran/fortcache), a compiler cache for
-Fortran. After `fpm clean`, a branch switch or a fresh checkout, every
+Fortran. After `fpm clean`, a branch switch or in another checkout, every
 compilation whose inputs fortcache has seen is restored instead of compiled.
 
 ```sh

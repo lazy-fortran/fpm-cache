@@ -4,10 +4,13 @@ program fpm_cache
     use, intrinsic :: iso_fortran_env, only: error_unit
     use fortcache_os, only: PATH_LEN, os_exec, os_mkdir_p, os_symlink, os_executable
     use fortcache_core, only: cache_dir, find_compiler
+    use fortstd_status, only: status_t
+    use fortstd_system, only: system_set_variable
     implicit none
     character(len=PATH_LEN), allocatable :: args(:), argv(:)
     character(len=PATH_LEN) :: fortcache, compiler, real_compiler, link_dir, link, fpm
-    integer :: i, n, status
+    type(status_t) :: status
+    integer :: i, n
     logical :: ok
 
     n = command_argument_count()
@@ -26,10 +29,10 @@ program fpm_cache
     end if
     select case (trim(args(1)))
     case ('stats')
-        status = os_exec(fortcache, [character(len=PATH_LEN) :: fortcache, '--stats'])
+        call os_exec([character(len=PATH_LEN) :: fortcache, '--stats'])
         call exit(127)
     case ('clear')
-        status = os_exec(fortcache, [character(len=PATH_LEN) :: fortcache, '--clear'])
+        call os_exec([character(len=PATH_LEN) :: fortcache, '--clear'])
         call exit(127)
     end select
 
@@ -65,7 +68,7 @@ program fpm_cache
         write (error_unit, '(a)') 'fpm-cache: cannot create '//trim(link)
         call exit(1)
     end if
-    call set_env('FORTCACHE_COMPILER', real_compiler)
+    call system_set_variable('FORTCACHE_COMPILER', trim(real_compiler), status)
 
     call which('fpm', fpm)
     if (len_trim(fpm) == 0) then
@@ -73,7 +76,7 @@ program fpm_cache
         call exit(127)
     end if
     argv = [character(len=PATH_LEN) :: fpm, args(1), argv, '--compiler', link]
-    status = os_exec(fpm, argv)
+    call os_exec(argv)
     write (error_unit, '(a)') 'fpm-cache: cannot run '//trim(fpm)
     call exit(127)
 
@@ -114,20 +117,5 @@ contains
 
         name = path(index(path, '/', back=.true.) + 1:)
     end function base
-
-    subroutine set_env(name, value)
-        use, intrinsic :: iso_c_binding, only: c_char, c_int, c_null_char
-        character(len=*), intent(in) :: name, value
-        interface
-            integer(c_int) function setenv(n, v, o) bind(C, name='setenv')
-                import :: c_char, c_int
-                character(kind=c_char), intent(in) :: n(*), v(*)
-                integer(c_int), value :: o
-            end function setenv
-        end interface
-
-        if (setenv(trim(name)//c_null_char, trim(value)//c_null_char, 1_c_int) /= 0) &
-            call exit(1)
-    end subroutine set_env
 
 end program fpm_cache
