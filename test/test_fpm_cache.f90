@@ -111,7 +111,7 @@ contains
     integer function sh(command) result(rc)
         character(len=*), intent(in) :: command
 
-        rc = os_run('/bin/sh', [character(len=PATH_LEN) :: '/bin/sh', '-c', &
+        rc = os_run([character(len=PATH_LEN) :: '/bin/sh', '-c', &
             'cd '''//trim(project)//''' && '//command], trim(root)//'/out', &
             trim(root)//'/err')
         out = read_file(trim(root)//'/out')
