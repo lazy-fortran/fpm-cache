@@ -53,3 +53,7 @@ compilation fpm starts cheaper when fortcache has seen the same inputs.
 
 No build logic of its own. fo remains the fast path with its own dependency
 graph, cache and test selection.
+
+## Role in the stack
+
+By the [architecture](https://github.com/lazy-fortran/.github/blob/main/ARCHITECTURE.md) this wrapper moves into [fortcache](https://github.com/lazy-fortran/fortcache) as a program and this repository then ends. The command `fpm cache` stays.
