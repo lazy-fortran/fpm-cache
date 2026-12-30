@@ -11,8 +11,8 @@ auto-executables = false
 auto-tests = true
 
 [dependencies]
-fortstd = { git = "https://github.com/lazy-fortran/fortstd.git", rev = "ebe02fcfca0480b70edd64e4e1cfb676d4735f66" }
-fortcache = { git = "https://github.com/lazy-fortran/fortcache.git", rev = "5f14d6cd3dc28d7cafb881b12771dffc541446c1" }
+fortstd = { git = "https://github.com/lazy-fortran/fortstd.git", rev = "6ecef9d0ccc33817b6fc8398061ef749d118e2e1" }
+fortcache = { git = "https://github.com/lazy-fortran/fortcache.git", rev = "2e8f5cad79be579c41972fab175998aee1470530" }
 
 [[executable]]
 name = "fpm-cache"
